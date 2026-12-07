@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pincho Residuos · Programa para plantas de reciclaje y gestores de residuos</title>
+  <meta name="description" content="Pincho Residuos: programa para Windows para plantas de reciclaje y gestores de residuos: entradas, salidas, báscula, contenedores, traslados (NT, DI, TRAZA, ADCR, e-SIR), archivo cronológico y memoria anual.">
+  <meta name="theme-color" content="#132013">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pincho Residuos">
+  <meta property="og:description" content="Gestión de plantas de reciclaje y gestores de residuos, con los traslados y registros obligatorios hechos por el programa.">
+  <meta property="og:url" content="https://pinchoresiduos.es/">
+  <meta property="og:image" content="https://pinchoresiduos.es/img/og-pincho.jpg">
+  <link rel="canonical" href="https://pinchoresiduos.es/">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<!-- El fondo en movimiento del programa, detrás de toda la página (js/movimiento.js) -->
+<canvas class="fondo-pagina fondo-vivo" data-fondo="pagina" aria-hidden="true"></canvas>
+
+<div class="aviso-desarrollo">
+  Pincho Residuos está en desarrollo. Si quieres probarlo antes que nadie, <a href="#contacto">escríbenos</a>.
+</div>
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="#">
+      <img src="img/logo-128.webp" alt="" width="58" height="58">
+      <span>Pincho <b>Residuos</b></span>
+    </a>
+    <button class="boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#incluye">Qué incluye</a></li>
+        <li><a href="#pantallas">En marcha</a></li>
+        <li><a href="#normativa">Normativa</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a class="boton boton-principal" href="#contacto">Pedir una demostración</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ PORTADA: el programa tal cual es ============ -->
+<section class="portada">
+  <div class="contenedor">
+   <div class="portada-arriba">
+    <div class="portada-logo" data-logo>
+      <span class="halo" aria-hidden="true"></span>
+      <img src="img/logo-512.webp" alt="Logotipo de Pincho Residuos" width="512" height="512" draggable="false">
+      <span class="brillo" aria-hidden="true"></span>
+    </div>
+    <div class="portada-texto">
+      <p class="antetitulo"><span>Pincho</span> Residuos · programa para Windows</p>
+      <h1 data-palabras>Tu planta de reciclaje, en regla y sin papeleo</h1>
+      <p class="rotativo" aria-hidden="true">Todo en uno: <span class="rotativo-caja"><span data-rotar="entradas|salidas|pesadas|contenedores|notificaciones|DI|TRAZA|archivo cronológico|caja">entradas</span></span></p>
+      <p class="entradilla">Pincho Residuos lleva las entradas y salidas de tu planta, la báscula, los contenedores, la caja y todos los papeles de los traslados en un solo programa para Windows. Al emitir, crea y presenta los documentos que exige la normativa, y te avisa antes de que falte algo.</p>
+      <div class="acciones">
+        <a class="boton boton-principal" href="#contacto">Pedir una demostración</a>
+        <a class="enlace" href="#pantallas">Ver el programa en marcha</a>
+      </div>
+      <ul class="garantias">
+        <li>Traslados presentados desde el programa</li>
+        <li>Para Windows, en tu oficina o en la nube</li>
+        <li>Hablas directamente con quien lo programa</li>
+      </ul>
+    </div>
+   </div>
+
+    <!-- La pantalla de Inicio del programa, en directo: fondo en movimiento, reloj, tarjetas y gráfico (js/movimiento.js) -->
+    <div class="escaparate">
+      <div class="escaparate-cabecera">
+        <p class="en-directo"><span class="punto" aria-hidden="true"></span>En directo: así se ve el programa al abrirlo</p>
+        <div class="interruptor" role="group" aria-label="Tema del programa">
+          <span>Tema del programa</span>
+          <span class="interruptor-botones">
+            <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+            <button type="button" data-tema="oscuro" aria-pressed="false">Oscuro</button>
+          </span>
+        </div>
+        <div class="interruptor interruptor-menu" role="group" aria-label="Menú del programa">
+          <span>Menú</span>
+          <span class="interruptor-botones">
+            <button type="button" data-menu-modo="arriba" aria-pressed="true">Arriba</button>
+            <button type="button" data-menu-modo="lateral" aria-pressed="false">Lateral</button>
+          </span>
+        </div>
+      </div>
+
+      <figure class="app" id="app" data-tema="claro" data-menu="arriba" aria-label="Recreación de la pantalla de inicio de Pincho Residuos con datos de ejemplo">
+        <canvas class="fondo-vivo" data-fondo="programa" aria-hidden="true"></canvas>
+        <div class="app-lateral" aria-hidden="true">
+          <img class="lat-logo" src="img/logo-180.webp" alt="">
+          <img src="img/programa/lateral-monitor.webp" alt="">
+          <img src="img/programa/lateral-luna.webp" alt="">
+          <img src="img/programa/lateral-aspecto.webp" alt="">
+          <img src="img/programa/lateral-gota.webp" alt="">
+          <img src="img/programa/lateral-ventanas.webp" alt="">
+          <img src="img/programa/lateral-agenda.webp" alt="">
+          <img class="lat-salir" src="img/programa/lateral-salir.webp" alt="">
+        </div>
+        <!-- Menú lateral: el programa permite llevar el menú arriba o a la izquierda -->
+        <nav class="app-menulat" aria-label="Menú lateral del programa">
+          <div class="menulat-marca"><img src="img/logo-128.webp" alt=""><span>Pincho<b>Residuos</b></span></div>
+          <div class="menulat-buscar" aria-hidden="true"><span>Buscar en el menú…</span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Maestros</button><div class="menulat-items"><ul><li><img src="img/programa/menu-clientes.webp" alt="">Clientes</li><li><img src="img/programa/menu-articulos.webp" alt="">Artículos</li><li><img src="img/programa/menu-clasificaciones.webp" alt="">Códigos LER</li><li><img src="img/programa/menu-agencias.webp" alt="">Transportistas</li></ul></div></div>
+          <div class="menulat-grupo abierto"><button type="button" aria-expanded="true">Planta</button><div class="menulat-items"><ul><li><img src="img/programa/menu-almacen-entradas.webp" alt="">Entradas (Autofacturas)</li><li><img src="img/programa/menu-almacen-movimientos.webp" alt="">Salidas</li><li><img src="img/programa/menu-almacen-stock.webp" alt="">Existencias en la Nave</li><li><img src="img/programa/menu-almacen-seguimientos.webp" alt="">Pesadas</li></ul></div></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Registros</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Informes</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Compras</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Tesorería</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Utilidades</button></div>
+        </nav>
+        <div class="app-principal">
+          <div class="app-menu">
+            <div class="menu-sup">
+              <button type="button" class="menu-op" data-menu aria-expanded="false" aria-controls="megamenu">Maestros</button>
+              <span class="menu-op">Planta</span><span class="menu-op">Registros</span><span class="menu-op">Informes</span><span class="menu-op">Compras</span><span class="menu-op">Tesorería</span><span class="menu-op">Utilidades</span>
+            </div>
+            <span class="menu-buscar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></span>
+            <span class="app-ventana" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="megamenu" id="megamenu" aria-label="Menú Maestros">
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-clientes.webp" alt="" loading="lazy">Clientes</span><span class="mega-op"><img src="img/programa/menu-articulos.webp" alt="" loading="lazy">Artículos</span><span class="mega-op"><img src="img/programa/menu-clasificaciones.webp" alt="" loading="lazy">Códigos LER</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-series.webp" alt="" loading="lazy">Artículos RAEE</span><span class="mega-op"><img src="img/programa/menu-textos.webp" alt="" loading="lazy">Tratamientos</span><span class="mega-op"><img src="img/programa/menu-formas-pago.webp" alt="" loading="lazy">Tarifas por Cliente</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-operarios.webp" alt="" loading="lazy">Conductores</span><span class="mega-op"><img src="img/programa/menu-zonas.webp" alt="" loading="lazy">Vehículos</span><span class="mega-op"><img src="img/programa/menu-agencias.webp" alt="" loading="lazy">Transportistas</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-grupos-familias.webp" alt="" loading="lazy">Tipos y Tarifas de Contenedor</span><span class="mega-op"><img src="img/programa/menu-proveedores.webp" alt="" loading="lazy">Proveedores</span><span class="mega-op"><img src="img/programa/menu-comerciales.webp" alt="" loading="lazy">Comerciales</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-familias.webp" alt="" loading="lazy">Familias</span><span class="mega-op"><img src="img/programa/menu-tipo-iva.webp" alt="" loading="lazy">Tipos de IVA</span><span class="mega-op"><img src="img/programa/menu-bancos.webp" alt="" loading="lazy">Bancos</span><span class="mega-op"><img src="img/programa/menu-provincias.webp" alt="" loading="lazy">Provincias</span></div>
+          </div>
+          </div>
+          <div class="app-pestanas" aria-hidden="true"><span class="pestana-inicio"><svg viewBox="0 0 24 24"><path d="M2.5 12L12 3.5l9.5 8.5h-3v8.5h-5v-6h-3v6h-5V12z"/></svg>Inicio</span><i></i></div>
+          <div class="app-inicio">
+            <div class="inicio-cabecera">
+              <span class="ejercicio" aria-hidden="true"><img src="img/programa/empresa-re.webp" alt="" width="48" height="44"><b class="flecha izq"></b><b data-anio>2026</b><b class="flecha der"></b></span>
+              <p class="saludo">
+                <span data-saludo>Buenas tardes</span><i>·</i><span data-fecha>lunes, 9 de noviembre de 2026</span><i>·</i><span class="hora"><img src="img/programa/icono-noticias.webp" alt="" width="22" height="22"><span data-hora>18:00</span></span>
+                <span class="saludo-extra"><i>·</i><span class="tiempo"><img src="img/programa/icono-tiempo.webp" alt="" width="44" height="34">21°/13°</span><span class="refran"><button type="button" data-refran="-1" aria-label="Refrán anterior">‹</button><span data-refran-texto>«Cuentas claras, amistades largas»</span><button type="button" data-refran="1" aria-label="Refrán siguiente">›</button></span></span>
+              </p>
+              <span class="usuario"><span><b>MARTA</b><small>Gerencia</small></span><span class="avatar" aria-hidden="true">M</span></span>
+            </div>
+
+            <div class="tarjetas">
+              <div class="tarjeta" style="--acento:#2e7d32"><span class="t-titulo" data-titulo="ano">Entradas en 2026</span><b class="t-valor" data-valor="ano">216.131 kg</b><span class="t-detalle" data-detalle="ano">1.284 entradas</span></div>
+              <div class="tarjeta" style="--acento:#f2a33a"><span class="t-titulo">Entradas de los últimos 30 días</span><b class="t-valor" data-valor="mes">13.750 kg</b><span class="t-detalle bien" data-detalle="mes">118 entradas</span></div>
+              <div class="tarjeta" style="--acento:#1f3864"><span class="t-titulo">Salidas en <span data-anio>2026</span></span><b class="t-valor" data-valor="salidas">209.580 kg</b><span class="t-detalle" data-detalle="salidas">212 salidas</span></div>
+              <div class="tarjeta" style="--acento:#006994"><span class="t-titulo">Caja de hoy</span><b class="t-valor" data-valor="caja">3.068,25 €</b><span class="t-detalle">CAJA PLANTA · 14 movimientos</span></div>
+              <div class="tarjeta" style="--acento:#c62828"><span class="t-titulo">Pendiente de cobro</span><b class="t-valor" data-valor="pendiente">29.862,14 €</b><span class="t-detalle mal">Vencido 6.312,60 € (4 recibos)</span></div>
+              <div class="tarjeta" style="--acento:#7b1f2b"><span class="t-titulo">Pendiente de pago a productores</span><b class="t-valor" data-valor="productores">7.418,51 €</b><span class="t-detalle">9 entradas sin pagar</span></div>
+            </div>
+
+            <div class="zona">
+              <div class="bloque grafico">
+                <div class="grafico-cabecera">
+                  <span class="grafico-titulo" data-titulo="grafico">Kilos comprados y vendidos por meses</span>
+                  <button type="button" class="tipo-boton" data-tipo-boton aria-haspopup="true" aria-expanded="false" aria-label="Tipo de gráfico" title="Tipo de gráfico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" fill="#2f80d1"/><rect x="10" y="6" width="4" height="14" fill="#f2a33a"/><rect x="16" y="9" width="4" height="11" fill="#2f80d1"/></svg></button>
+                  <ul class="tipo-menu" data-tipo-menu role="menu" hidden>
+                    <li><button type="button" role="menuitemradio" data-tipo="barras" aria-checked="true">Barras</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="apiladas" aria-checked="false">Barras apiladas</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="lineas" aria-checked="false">Líneas</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="areas" aria-checked="false">Áreas</button></li>
+                  </ul>
+                </div>
+                <div class="grafico-lienzo">
+                  <span class="leyenda"><i class="ant"></i><span>Comprados</span><i class="act"></i><span>Vendidos</span></span>
+                  <svg class="grafico-svg" role="img" aria-label="Gráfico de los kilos comprados y vendidos cada mes"></svg>
+                </div>
+              </div>
+              <div class="bloque listas">
+                <div class="listas-cabecera">
+                  <div class="listas-pestanas" role="tablist" aria-label="Listas de inicio">
+                    <button type="button" role="tab" aria-selected="true" data-lista="documentos">Documentos en curso (6)</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="residuos">Residuos más movidos del mes</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="peligrosos">Peligrosos en almacén</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="caducan">Contratos y autorizaciones que caducan</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="kilos">Artículos con más kilos de <span data-anio>2026</span></button>
+                  </div>
+                  <button type="button" class="listas-flecha" data-desplazar="-1" aria-label="Pestañas anteriores">‹</button><button type="button" class="listas-flecha" data-desplazar="1" aria-label="Más pestañas">›</button>
+                </div>
+                <div class="lista-caja">
+                  <table class="lista" data-tabla="documentos"><thead><tr><th>Documento</th><th class="ocultable">Fecha</th><th>Productor o destino</th><th>Estado</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="residuos" hidden><thead><tr><th class="num">LER</th><th>Residuo</th><th class="num">Kilos</th><th class="num">% del mes</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="peligrosos" hidden><thead><tr><th class="num">LER</th><th>Residuo</th><th class="num">Kilos</th><th class="num ocultable">Días</th><th>Plazo</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="caducan" hidden><thead><tr><th>Documento</th><th>Cliente</th><th class="ocultable">Caduca</th><th class="num">Días</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="kilos" hidden><thead><tr><th class="num">Código</th><th>Artículo</th><th class="num">Kilos</th></tr></thead><tbody></tbody></table>
+                </div>
+              </div>
+            </div>
+
+            <div class="pie-inicio">
+              <div class="atajos" aria-label="Atajos">
+                <span class="atajo"><img src="img/programa/atajo-r-articulos.webp" alt="Artículos" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-r-clientes.webp" alt="Clientes" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-r-salidas.webp" alt="Salidas" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-r-presupuestos.webp" alt="Presupuestos" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-r-entradas.webp" alt="Entradas (autofacturas)" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-r-movimientos.webp" alt="Movimientos bancarios" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-r-agenda.webp" alt="Agenda telefónica" width="138" height="140"></span>
+              </div>
+              <div class="opciones-inicio">
+                <label style="display:none"><input type="checkbox" data-con-iva> Importes con IVA</label>
+                <button type="button" class="actualizar" data-actualizar aria-label="Volver a calcular los indicadores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5"/><path d="M5 3.5v4h4M19 20.5v-4h-4"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <p class="pie-captura">Recreación en directo de la pantalla de inicio, con el mismo fondo en movimiento que el programa. Cambia entre el menú de arriba y el lateral, abre el menú Maestros, cambia el tipo de gráfico con su botón o pasa por las listas. Los datos son de ejemplo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ INCLUYE: presentado como un tique de báscula ============ -->
+<section class="seccion" id="incluye">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>Qué incluye</h2>
+      <p class="entradilla">Todo lo que entra y sale de tu planta, pesado, pagado, documentado y listo para cualquier inspección.</p>
+    </div>
+
+    <table class="lineas-factura">
+      <thead><tr><th scope="col">Concepto</th><th scope="col">Detalle</th></tr></thead>
+      <tbody>
+        <tr><td>Entradas</td><td>El programa sabe a quién compras: a un particular le da un justificante de compra, sin IVA y sin papeleo de traslado; a un autónomo o una empresa, una autofactura con su contrato de tratamiento y su documento de identificación. Al emitir crea solo los DI, el apunte RAEE y el pago, y se corrige con Rectificar, Abonar o Anular.</td></tr>
+        <tr><td>Avisos del cliente</td><td>Nada más elegirlo te avisa de embargos, de un NIF sin validar o de notificaciones a punto de caducar o sin kilos. Si una entrada llega a 1.000 €, no deja pagarla en efectivo.</td></tr>
+        <tr><td>Pesadas y báscula</td><td>Báscula puente con primera y segunda pesada por matrícula: bruto, tara y neto. Varios materiales en el mismo camión, tara guardada para pesar una sola vez y tique en impresora térmica.</td></tr>
+        <tr><td>Salidas y presupuestos</td><td>Facturas con el código LER en cada línea, la tarifa de cada cliente y los kilos totalizados. Recoge las pesadas de la matrícula y crea los DI de peligrosos y no peligrosos. Presupuestos que pasan a salida con un clic.</td></tr>
+        <tr><td>Existencias en la nave</td><td>Kilos de cada material, su antigüedad y el plazo de almacenamiento con semáforo: en plazo, cerca o fuera de plazo. Valor del stock a precio de compra y de venta.</td></tr>
+        <tr><td>Contenedores</td><td>Entregar, recoger y cambiar contenedores, con tarifas por entrega, cambio, recogida, día o cuota. Se facturan de una vez y avisa de los que llevan demasiados días fuera.</td></tr>
+        <tr><td>Traslados de peligrosos</td><td>Notificaciones previas y documentos de identificación con su estado, de la presentación al cierre. Antes de emitir comprueba el contrato de tratamiento, la autorización del productor y que la notificación tenga kilos, y te dice exactamente qué falta.</td></tr>
+        <tr><td>Traslados de no peligrosos</td><td>Los documentos de identificación se crean solos al emitir y se presentan en TRAZA desde el propio programa, con su PDF y su anulación. Una lista te enseña los documentos que faltan.</td></tr>
+        <tr><td>Contratos y autorizaciones</td><td>Contratos de tratamiento listos para imprimir y firmar, autorizaciones de productores y de la empresa, y aviso antes de que caduquen.</td></tr>
+        <tr><td>Etiquetas y RAEE</td><td>Etiquetas de peligrosos con código LER, pictogramas, productor, gestor y fecha de envasado, en A4 o A6. Registro de aparatos eléctricos y electrónicos con su resumen.</td></tr>
+        <tr><td>Informes obligatorios</td><td>Archivo cronológico, memoria anual, libro de control y seguimiento, certificado anual por productor y libro de metales con las casillas del modelo oficial, también solo cobre para la comunicación diaria.</td></tr>
+        <tr><td>Informes de gestión</td><td>Parte diario de planta, balance de materiales, resúmenes de entradas y salidas agrupados por fecha, cliente o artículo, margen por artículo, evolución del precio de compra y pagos en efectivo.</td></tr>
+        <tr><td>Caja y pagos a productores</td><td>Caja de la planta con gastos, ingresos y traspasos, cierre con descuadre y conexión con cajón CashDro.</td></tr>
+        <tr><td>Maestros del sector</td><td>Clientes con su NIMA y sus registros de peligrosos y no peligrosos, artículos con código LER, RAEE y precio a profesionales, códigos LER con sus tablas oficiales, transportistas, vehículos con tara y conductores.</td></tr>
+        <tr><td>VERI*FACTU y SII</td><td>Las salidas cumplen la Ley Antifraude y llevan VERI*FACTU preparado. Si tu empresa está en el SII, el programa envía solo las entradas y las salidas a la Agencia Tributaria.</td></tr>
+        <tr><td>Compras, tesorería y CRM</td><td>Compras y gastos, cobros, pagos y movimientos bancarios, posibles clientes y oportunidades, gestor de documentos y lectura del DNI en el mostrador.</td></tr>
+        <tr><td>Estadísticas y Agenda</td><td>Kilos, ventas y márgenes comparados con el año anterior, con gráficos y mapa de clientes. Agenda de citas y tareas con recordatorios.</td></tr>
+        <tr><td>Listas, informes y copias</td><td>Cualquier lista se busca, se filtra, se agrupa y se pasa a Excel. Vista previa de los informes con salida a impresora, PDF o correo. Copias de seguridad automáticas mientras trabajas.</td></tr>
+      </tbody>
+    </table>
+    <div class="total-factura" data-al-ver><span>NETO</span><strong>Toda tu planta en un programa</strong></div>
+  </div>
+</section>
+
+<!-- ============ PANTALLAS: escenas de vídeo (js/escenas.js) ============ -->
+<section class="seccion" id="pantallas">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>El programa, en marcha</h2>
+      <p class="entradilla">Un vistazo rápido a las pantallas de Pincho Residuos. Si quieres verlo con calma y con tus propios materiales, te lo enseñamos en una demostración.</p>
+    </div>
+
+    <figure class="cine" data-escenas>
+      <div class="cine-marco">
+        <canvas class="cine-lienzo" role="img" aria-label="Escenas del programa: la lista de salidas, los documentos de identificación, las existencias en la nave y los contenedores"></canvas>
+        <div class="cine-velo" aria-hidden="true"></div>
+        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">Todas las salidas, con su estado</span></p>
+        <div class="cine-progreso" aria-hidden="true"></div>
+        <button class="cine-pausa" type="button" aria-label="Pausar las escenas" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
+      <figcaption class="cine-pie">
+        <div><b>Salidas</b><span>Cada venta con su cliente, sus kilos y su estado.</span></div>
+        <div><b>Traslados</b><span>Notificaciones y documentos de identificación con su estado a la vista.</span></div>
+        <div><b>La nave</b><span>Existencias, pesadas y contenedores, siempre al día.</span></div>
+      </figcaption>
+    </figure>
+
+    <p class="nota">Imágenes reales del programa con una empresa y datos de ejemplo.</p>
+  </div>
+</section>
+
+<!-- ============ NORMATIVA: traslados, registros obligatorios, Hacienda ============ -->
+<section class="seccion" id="normativa">
+  <div class="contenedor dos-columnas normativa-cabecera">
+    <div>
+      <p class="antetitulo">Normativa</p>
+      <h2>Los papeles de la planta, hechos por el programa</h2>
+      <p class="entradilla" style="margin-top:16px">Pincho Residuos lleva los traslados, los registros y los informes que exige la normativa de residuos, y no te deja emitir un documento si le falta algo.</p>
+      <ul class="marcas">
+        <li>Notificaciones previas y documentos de identificación presentados directamente en la Generalitat (ADCR y TRAZA), o preparados para subir a e-SIR cuando el origen o el destino están fuera de la Comunitat Valenciana.</li>
+        <li>Archivo cronológico y memoria anual sacados de lo que ya has registrado, sin volver a teclear nada.</li>
+        <li>Los papeles que primero se piden en una inspección, en una sola lista: datos que faltan de los clientes y contratos o autorizaciones que caducan.</li>
+      </ul>
+    </div>
+    <div class="papel-factura" data-al-ver role="img" aria-label="Ejemplo de tique de pesada con su documento de identificación presentado">
+      <div class="sello" aria-hidden="true">✓ DI<br>presentado</div>
+      <header>
+        <div>
+          <div class="tipo">PESADA 0458</div>
+          <div class="datos">Matrícula 1234 ABC<br>Distribuciones Levante S. L.</div>
+        </div>
+      </header>
+      <table>
+        <tr><td>Bruto</td><td>18.420 kg</td></tr>
+        <tr><td>Tara</td><td>12.300 kg</td></tr>
+        <tr><td>LER 17 04 05 · Hierro y acero</td><td>6.120 kg</td></tr>
+      </table>
+      <div class="total">
+        <span class="vf">Documento de identificación creado y presentado al emitir</span>
+        <b>NETO<em>6.120 kg</em></b>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor">
+    <div class="normas">
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-antifraude" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M4 30V14h22v16"/><path d="M26 20h10l6 7v3H26"/><circle cx="12" cy="34" r="4"/><circle cx="34" cy="34" r="4"/></svg>
+          <span>Traslados</span>
+        </div>
+        <p class="estado bien">Presentación directa</p>
+        <h3>Notificaciones y documentos de identificación</h3>
+        <p>La notificación previa avisa a la administración de los traslados de un residuo, de un origen a un destino, con un máximo de kilos, y vale hasta tres años. El documento de identificación acompaña a cada traslado: el origen lo presenta antes de salir y el destino lo acepta al recibir el residuo. Pincho Residuos los presenta con el certificado de la empresa y la respuesta llega al momento.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/l/2022/04/08/7" target="_blank" rel="noopener">Ley 7/2022 de residuos</a>
+          <a href="https://www.boe.es/eli/es/rd/2020/06/02/553" target="_blank" rel="noopener">Real Decreto 553/2020</a>
+        </p>
+      </article>
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-electronica" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M10 6h22l6 6v30H10z"/><path d="M16 18h16M16 25h16M16 32h10"/></svg>
+          <span>Registros</span>
+        </div>
+        <p class="estado bien">Siempre al día</p>
+        <h3>Archivo cronológico, memoria y libros</h3>
+        <p>El archivo cronológico recoge por orden de fecha todo lo que entra y sale de la planta, con su código LER, la cantidad, el origen o el destino, el transporte y el tratamiento, y se guarda al menos cinco años. La memoria anual suma el periodo en toneladas con el año anterior al lado. También el libro de metales, el certificado anual por productor y el registro RAEE.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/l/2022/04/08/7" target="_blank" rel="noopener">Ley 7/2022 de residuos</a>
+          <a href="https://www.boe.es/eli/es/rd/2015/02/20/110" target="_blank" rel="noopener">Real Decreto 110/2015 (RAEE)</a>
+        </p>
+      </article>
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-verifactu" aria-hidden="true">
+          <b>VERI<i>*</i>FACTU</b>
+          <span>Preparado</span>
+        </div>
+        <p class="estado listo">Hacienda, cuando toque</p>
+        <h3>Antifraude, VERI*FACTU, SII y efectivo</h3>
+        <p>Las salidas cumplen la Ley Antifraude y tienen VERI*FACTU preparado, desactivado hasta que sea obligatorio el 6 de octubre de 2028. Si tu empresa está en el SII, las entradas y las salidas se envían solas a la Agencia Tributaria. Y una entrada de 1.000 € o más no se puede pagar en efectivo, ni siquiera una parte, aunque quien vende sea un particular: el programa no te deja.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/rd/2023/12/05/1007" target="_blank" rel="noopener">Real Decreto 1007/2023</a>
+          <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701" target="_blank" rel="noopener">Real Decreto-ley 43/2026</a>
+          <a href="https://www.boe.es/eli/es/l/2012/10/29/7" target="_blank" rel="noopener">Ley 7/2012 (pagos en efectivo)</a>
+        </p>
+      </article>
+    </div>
+    <p class="nota">Normativa estatal y de la Comunitat Valenciana a diciembre de 2026. Los distintivos de esta sección son ilustrativos y no son logotipos oficiales de ninguna administración.</p>
+  </div>
+</section>
+
+<!-- ============ DÓNDE TRABAJAR: RED LOCAL O NUBE ============ -->
+<section class="seccion" id="donde">
+  <div class="contenedor">
+    <div class="cabecera">
+      <p class="antetitulo">Tu oficina o la nube</p>
+      <h2>Trabaja donde te venga mejor</h2>
+      <p class="entradilla">Pincho Residuos se adapta a tu forma de trabajar: en los ordenadores de tu oficina o en la nube, para entrar desde cualquier sitio. Tú eliges, y puedes cambiar más adelante.</p>
+    </div>
+    <div class="modos">
+      <article class="modo" data-al-ver>
+        <div class="modo-icono" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="5" y="8" width="24" height="17" rx="2"/><path d="M13 31h8M17 25v6"/><rect x="31" y="6" width="12" height="28" rx="2"/><path d="M35 12h4M35 17h4"/><path d="M17 31v6h20v-3M17 37H9v4M37 37h4v4"/></svg>
+        </div>
+        <p class="estado bien">Sin cuota mensual</p>
+        <h3>En tu red local</h3>
+        <p>El programa y los datos se quedan en los ordenadores de tu oficina. Un equipo hace de servidor y el resto trabaja a la vez sobre los mismos datos, sin depender de internet para trabajar.</p>
+        <ul class="ventajas">
+          <li>Uno o varios puestos dentro de la oficina</li>
+          <li>Tus datos, en tus equipos</li>
+          <li>Sin gastos fijos por el servicio</li>
+        </ul>
+      </article>
+      <article class="modo modo-nube" data-al-ver>
+        <div class="modo-icono" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M14 36h22a8 8 0 0 0 1-15.9A12 12 0 0 0 14.3 17 9.5 9.5 0 0 0 14 36z"/><rect x="18.5" y="24" width="11" height="8" rx="1.5"/><path d="M20.5 24v-2.5a3.5 3.5 0 0 1 7 0V24"/></svg>
+        </div>
+        <p class="estado listo">Opcional, con cuota mensual</p>
+        <h3>En la nube, con AWS</h3>
+        <p>Si necesitas trabajar fuera de la oficina, el programa puede funcionar en los servidores de Amazon Web Services (AWS), la plataforma en la nube más utilizada del mundo, con la máxima seguridad. Entras desde cualquier lugar y a cualquier hora, con la misma información que en la oficina.</p>
+        <ul class="ventajas">
+          <li>Desde casa, de viaje o desde otra sede</li>
+          <li>Disponible las 24 horas, todos los días</li>
+          <li>La seguridad profesional de AWS</li>
+        </ul>
+        <p class="modo-nota">Esta opción tiene un coste mensual por el servicio en la nube. Te lo calculamos sin compromiso según los puestos que necesites.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO EMPEZAR ============ -->
+<section class="seccion seccion-niebla" id="como-empezar">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>Cómo empezar</h2>
+      <p class="entradilla">Te acompañamos desde el primer día, también si vienes de otro programa.</p>
+    </div>
+    <ol class="pasos" data-al-ver>
+      <li><h3>Hablamos</h3><p>Nos cuentas cómo trabaja tu planta y te enseñamos el programa con una empresa de ejemplo.</p></li>
+      <li><h3>Lo instalamos</h3><p>En los ordenadores de la oficina y de la báscula, con los datos de tu empresa, tus autorizaciones y tu certificado.</p></li>
+      <li><h3>Pasamos tus datos</h3><p>Clientes, artículos y códigos LER desde tu programa anterior, para seguir sin perder nada.</p></li>
+      <li><h3>Seguimos contigo</h3><p>Asistencia remota cuando la necesites, copias de seguridad y actualizaciones automáticas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="seccion" id="preguntas">
+  <div class="contenedor">
+    <div class="cabecera"><h2>Preguntas frecuentes</h2></div>
+    <div class="preguntas">
+      <details><summary>¿Para qué empresas es?</summary><p>Para plantas de reciclaje, chatarrerías y gestores de residuos que compran material a particulares y empresas, lo almacenan y lo venden o lo llevan a tratar, con o sin residuos peligrosos, báscula o contenedores.</p></details>
+      <details><summary>¿Presenta los traslados directamente?</summary><p>Sí. Dentro de la Comunitat Valenciana presenta las notificaciones previas y los documentos de identificación de peligrosos en la plataforma ADCR de la Generalitat, y los de no peligrosos en TRAZA, con el certificado de la empresa. Cuando el origen o el destino están fuera de la Comunitat, prepara el fichero para subirlo a e-SIR, la plataforma del Ministerio.</p></details>
+      <details><summary>¿Saca el archivo cronológico y la memoria anual?</summary><p>Sí, a partir de las entradas y salidas que ya has registrado: el archivo cronológico como informe o como fichero de datos, y la memoria anual sumada por operación, residuo y comunidad, en toneladas y con el año anterior al lado.</p></details>
+      <details><summary>¿Funciona con mi báscula?</summary><p>Lee la báscula puente desde el puesto donde está conectada, por puerto serie o por red, con primera y segunda pesada por matrícula, y saca el tique en una impresora térmica. Si tienes otro modelo, lo estudiamos contigo.</p></details>
+      <details><summary>¿Cumple con VERI*FACTU y el SII?</summary><p>Las salidas cumplen la Ley Antifraude y tienen VERI*FACTU preparado, desactivado hasta que sea obligatorio: el Real Decreto-ley 43/2026 lo ha aplazado al 6 de octubre de 2028 (pendiente de su convalidación en el Congreso). Si tu empresa está en el SII, envía solas a la Agencia Tributaria las entradas y las salidas.</p></details>
+      <details><summary>¿Puedo usarlo fuera de la oficina?</summary><p>Sí. Además de en tu red local, el programa puede funcionar en la nube de Amazon Web Services (AWS), de forma segura, para entrar desde cualquier lugar y a cualquier hora. Es una opción con una cuota mensual por el servicio en la nube; si no la necesitas, trabajas en tu red local sin gastos fijos.</p></details>
+      <details><summary>¿Puedo traer los datos de mi programa actual?</summary><p>Sí. Estudiamos tu caso y pasamos clientes, artículos con sus códigos LER y, si se puede, el histórico.</p></details>
+      <details><summary>¿Está ya disponible?</summary><p>Está en la fase final de desarrollo. Si te interesa, escríbenos y te avisamos para que seas de los primeros en probarlo.</p></details>
+    </div>
+
+    <div style="margin-top:72px">
+      <h3 style="margin-bottom:16px">Otros programas de la familia Pincho</h3>
+      <!-- Cuando cada programa tenga su web, cambia aquí su enlace -->
+      <ul class="familia">
+        <li><a href="https://pinchofacturacion.es"><img src="img/familia/facturacion.webp" alt="" width="96" height="96" loading="lazy"><span>Facturación</span></a></li>
+        <li><a href="https://pinchotpv.es"><img src="img/familia/tpv.webp" alt="" width="96" height="96" loading="lazy"><span>TPV</span></a></li>
+        <li><a href="https://pinchotalleres.es"><img src="img/familia/talleres.webp" alt="" width="96" height="96" loading="lazy"><span>Talleres</span></a></li>
+        <li><a href="https://octaviogarciaorts.es"><img src="img/familia/almacen.webp" alt="" width="96" height="96" loading="lazy"><span>Almacén</span></a></li>
+        <li class="actual"><span class="ficha" aria-current="page"><img src="img/familia/residuos.webp" alt="" width="96" height="96" loading="lazy"><span>Residuos</span></span></li>
+        <li><a href="https://octaviogarciaorts.es"><img src="img/familia/control-horario.webp" alt="" width="96" height="96" loading="lazy"><span>Control horario</span></a></li>
+        <li><a href="https://octaviogarciaorts.es"><img src="img/familia/traslados.webp" alt="" width="96" height="96" loading="lazy"><span>Traslados</span></a></li>
+        <li><a href="https://pinchogicam.es"><img src="img/familia/gicam.webp" alt="" width="96" height="96" loading="lazy"><span>Gicam</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="seccion contacto" id="contacto">
+  <div class="contenedor dos-columnas">
+    <div>
+      <h2>¿Lo vemos juntos?</h2>
+      <p class="entradilla">Cuéntanos a qué se dedica tu empresa y te enseñamos el programa sin compromiso.</p>
+      <ul class="datos-contacto">
+        <li><img src="img/iconos/correo.webp" alt="" width="64" height="64"><span><small>Correo</small><a href="mailto:correo@octaviogarciaorts.es">correo@octaviogarciaorts.es</a></span></li>
+        <li><img src="img/iconos/movil.webp" alt="" width="64" height="64"><span><small>Móvil</small><a href="tel:+34637442106">637 442 106</a></span></li>
+        <li><img src="img/iconos/telefono.webp" alt="" width="64" height="64"><span><small>Teléfono</small><a href="tel:+34966091133">96 609 11 33</a></span></li>
+      </ul>
+    </div>
+    <form class="formulario" id="formulario-contacto" data-correo="correo@octaviogarciaorts.es">
+      <div class="fila">
+        <label>Nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Empresa<input name="empresa" autocomplete="organization"></label>
+      </div>
+      <div class="fila">
+        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label>Motivo
+          <select name="motivo"><option>Quiero una demostración</option><option>Quiero probarlo</option><option>Pedir presupuesto</option><option>Otra consulta</option></select>
+        </label>
+      </div>
+      <label>Mensaje<textarea name="mensaje" rows="4"></textarea></label>
+      <button class="boton boton-naranja" type="submit">Preparar el correo</button>
+      <p class="letra-pequena">Se abrirá tu programa de correo con el mensaje escrito para que lo envíes. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div>© <span id="anio">2026</span> Octavio García Orts</div>
+    <nav aria-label="Legal">
+      <a href="https://octaviogarciaorts.es">octaviogarciaorts.es</a>
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Privacidad</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/principal.js"></script>
+<script src="js/movimiento.js"></script>
+<script src="js/escenas.js"></script>
+</body>
+</html>
