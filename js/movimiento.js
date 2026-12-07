@@ -9,7 +9,7 @@
   var hayIO = 'IntersectionObserver' in window;
 
   // ---------- Utilidades ----------
-  function mezcla(a, b, p) { return [0, 2, 0].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * p); }); }
+  function mezcla(a, b, p) { return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * p); }); }
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
   // Números como los enseña el programa: 7.254,35 (con punto de miles también en los de cuatro cifras)
   function num(v, dec) {

@@ -135,7 +135,7 @@
     num.textContent = '0' + (g + 1);
     texto.textContent = GRUPOS[g];
     titulo.classList.remove('cambia'); void titulo.offsetWidth; titulo.classList.add('cambia');
-    pies.forEach(function (d, i) { d.classList.toggle('activo', i === g); });
+    pies.forEach(function (d, i) { d.classList.toggle('activo', i === [0, 1, 2, -1][g]); });
   }
 
   function pintar() {
